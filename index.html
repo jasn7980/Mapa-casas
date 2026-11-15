@@ -52,7 +52,7 @@
   #compareBody tr.selected { background: #eff6ff; }
   @media (max-width: 800px) {
     .main { flex-direction: column; height: auto; }
-    #map { height: 60vh; }
+    #map { flex: none; height: 60vh; min-height: 300px; }
     aside { width: 100%; }
     .toolbar .legend { margin-left: 0; }
   }
@@ -478,6 +478,10 @@ async function loadExcel() {
   } catch (e) { /* queda la copia incrustada */ }
 }
 loadExcel();
+// En el teléfono el tamaño del mapa cambia al girar o al aparecer/desaparecer
+// la barra del navegador: recalcular para que Leaflet repinte bien.
+window.addEventListener("resize", () => map.invalidateSize());
+window.addEventListener("orientationchange", () => setTimeout(() => map.invalidateSize(), 300));
 </script>
 </body>
 </html>
